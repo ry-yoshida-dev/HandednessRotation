@@ -1,6 +1,8 @@
+from collections.abc import Iterator
 from enum import Enum
-from typing import Generator
+
 from cartesian_axis import Axis
+
 
 class IntrinsicRotationOrder(Enum):
     """
@@ -27,19 +29,19 @@ class IntrinsicRotationOrder(Enum):
     def as_upper(self) -> str:
         """
         Return the rotation order as uppercase.
-        
+
         Returns
         -------
         str:
             The rotation order as uppercase.
         """
         return str(self.value).upper()
-    
+
     @property
     def as_lower(self) -> str:
         """
         Return the rotation order as lowercase.
-        
+
         Returns
         -------
         str:
@@ -47,13 +49,13 @@ class IntrinsicRotationOrder(Enum):
         """
         return str(self.value).lower()
 
-    def __iter__(self) -> Generator[Axis, None, None]:
+    def __iter__(self) -> Iterator[Axis]:
         """
         Iterate axes in the rotation order.
-        
+
         Returns
         -------
-        Generator[Axis, None, None]:
+        Iterator[Axis]:
             The generator of the rotation order.
         """
         for axis in self.value:

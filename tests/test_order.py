@@ -9,7 +9,9 @@ from handedness_rotation import Axis, ExtrinsicRotationOrder, IntrinsicRotationO
 
 class TestIntrinsicRotationOrder:
     @pytest.mark.parametrize("order", list(IntrinsicRotationOrder))
-    def test_value_is_uppercase_scipy_sequence(self, order: IntrinsicRotationOrder) -> None:
+    def test_value_is_uppercase_scipy_sequence(
+        self, order: IntrinsicRotationOrder
+    ) -> None:
         """
         Verify values are uppercase so SciPy interprets them as intrinsic.
 
@@ -41,7 +43,9 @@ class TestIntrinsicRotationOrder:
 
 class TestExtrinsicRotationOrder:
     @pytest.mark.parametrize("order", list(ExtrinsicRotationOrder))
-    def test_value_is_lowercase_scipy_sequence(self, order: ExtrinsicRotationOrder) -> None:
+    def test_value_is_lowercase_scipy_sequence(
+        self, order: ExtrinsicRotationOrder
+    ) -> None:
         """
         Verify values are lowercase so SciPy interprets them as extrinsic.
 
@@ -71,7 +75,9 @@ class TestExtrinsicRotationOrder:
         assert ExtrinsicRotationOrder.ZXY.as_lower == "zxy"
 
     @pytest.mark.parametrize("order", list(ExtrinsicRotationOrder))
-    def test_same_axes_as_intrinsic_counterpart(self, order: ExtrinsicRotationOrder) -> None:
+    def test_same_axes_as_intrinsic_counterpart(
+        self, order: ExtrinsicRotationOrder
+    ) -> None:
         """
         Verify each extrinsic order iterates the same axes as its intrinsic namesake.
 

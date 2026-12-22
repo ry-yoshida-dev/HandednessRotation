@@ -1,5 +1,5 @@
-from .intrinsic import IntrinsicRotationOrder
 from .extrinsic import ExtrinsicRotationOrder
+from .intrinsic import IntrinsicRotationOrder
 
 __all__ = [
     "IntrinsicRotationOrder",

@@ -4,16 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "handedness-rotation"
-version = "0.0.1"
+version = "0.1.0"
 authors = [
   { name = "Ryuto Yoshida" },
 ]
-description = "3D rotations with coordinate handedness and axis conventions; extends the rotation package."
+description = "3D rotations of the rotation package, single or batched, tagged with the handedness of their frame so mismatched conventions cannot be combined."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 classifiers = [
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
@@ -22,22 +21,13 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "numpy",
-    "scipy",
+    "numpy>=2.2",
+    "scipy>=1.14",
+    "array-type @ git+https://github.com/ry-yoshida-dev/ArrayType.git",
     "cartesian-axis-3d @ git+https://github.com/ry-yoshida-dev/CartesianAxis3D.git",
     "rotation @ git+https://github.com/ry-yoshida-dev/Rotation.git",
     "units @ git+https://github.com/ry-yoshida-dev/Units.git",
 ]
-
-[project.optional-dependencies]
-dev = [
-    "mypy>=1.15",
-    "pytest>=8.0",
-]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["src"]
 
 [project.urls]
 "Homepage" = "https://github.com/ry-yoshida-dev/HandednessRotation"
@@ -51,3 +41,37 @@ handedness_rotation = ["py.typed"]
 
 [tool.uv]
 exclude-newer = "7 days"
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.40.2",
+    "mypy>=2.4.1",
+    "pytest>=8.0",
+    "ruff>=0.17.3",
+    "scipy-stubs>=1.17.1.5",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.mypy]
+files = ["src", "tests"]
+strict = true
+
+[tool.basedpyright]
+include = ["src", "tests"]
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "D"]
+# Only public classes, methods, and functions need docstrings, and multi-line ones are the local style.
+ignore = ["E501", "D100", "D104", "D105", "D200"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]

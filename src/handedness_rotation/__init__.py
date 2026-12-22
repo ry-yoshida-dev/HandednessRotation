@@ -1,23 +1,24 @@
 from cartesian_axis import Axis, CoordinateHandedness
 
 from .axis import ExtrinsicAxis3D, IntrinsicAxis3D, RotationAxis
-from .matrix import RotationMatrix
-from .quaternion import Quaternion
-from .vector import RotationVector
 from .euler import EulerAngles, EulerIndexMapper
-from .order import IntrinsicRotationOrder, ExtrinsicRotationOrder
+from .handed_rotation import HandedRotation
+from .handed_rotations import BatchHandedRotation, SingleHandedRotation
+from .handedness_mismatch_error import HandednessMismatchError
+from .order import ExtrinsicRotationOrder, IntrinsicRotationOrder
 
 __all__ = [
     "Axis",
+    "BatchHandedRotation",
     "CoordinateHandedness",
-    "ExtrinsicAxis3D",
-    "Quaternion",
-    "RotationMatrix",
-    "RotationVector",
-    "IntrinsicAxis3D",
-    "RotationAxis",
     "EulerAngles",
     "EulerIndexMapper",
-    "IntrinsicRotationOrder",
+    "ExtrinsicAxis3D",
     "ExtrinsicRotationOrder",
+    "HandedRotation",
+    "HandednessMismatchError",
+    "IntrinsicAxis3D",
+    "IntrinsicRotationOrder",
+    "RotationAxis",
+    "SingleHandedRotation",
 ]

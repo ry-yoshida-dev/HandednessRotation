@@ -1,28 +1,31 @@
 import numpy as np
+from array_type import FloatArray
+from cartesian_axis import Axis, AxisOrientation
 
-from ..order import ExtrinsicRotationOrder, IntrinsicRotationOrder
 from ..axis import RotationAxis
-from cartesian_axis import AxisOrientation, Axis
+from ..order import ExtrinsicRotationOrder, IntrinsicRotationOrder
 
 
 class EulerIndexMapper:
     """
-    Maps semantic Euler axes (roll, pitch, yaw) to indices in a given rotation order, and reorders
-    angle vectors from that order to canonical [roll, pitch, yaw].
+    Map roll, pitch, and yaw to their indices in a rotation order.
+
+    Calling the mapper reorders angles from that order to canonical [roll, pitch, yaw].
 
     Attributes
     ----------
     euler_index_mapper : dict[RotationAxis, int]
         For each RotationAxis, the index at which that angle appears in rotation_order.
     """
+
     def __init__(
         self,
         rotation_order: ExtrinsicRotationOrder | IntrinsicRotationOrder,
-        axis_orientation: AxisOrientation
-        ) -> None:
+        axis_orientation: AxisOrientation,
+    ) -> None:
         """
         Initialize the Euler index mapper.
-        
+
         Parameters
         ----------
         rotation_order : ExtrinsicRotationOrder | IntrinsicRotationOrder
@@ -30,19 +33,21 @@ class EulerIndexMapper:
         axis_orientation : AxisOrientation
             Which Cartesian axes are forward, right, and up; these are mapped to roll, pitch, yaw.
         """
-        self.euler_index_mapper: dict[RotationAxis, int] = EulerIndexMapper.get_euler_index_mapper(
-            rotation_order=rotation_order,
-            axis_orientation=axis_orientation
+        self.euler_index_mapper: dict[RotationAxis, int] = (
+            EulerIndexMapper.get_euler_index_mapper(
+                rotation_order=rotation_order, axis_orientation=axis_orientation
             )
-    
+        )
+
     @staticmethod
     def get_euler_index_mapper(
-        rotation_order: ExtrinsicRotationOrder | IntrinsicRotationOrder, 
-        axis_orientation: AxisOrientation
-        ) -> dict[RotationAxis, int]:
+        rotation_order: ExtrinsicRotationOrder | IntrinsicRotationOrder,
+        axis_orientation: AxisOrientation,
+    ) -> dict[RotationAxis, int]:
         """
-        Build a mapping from each semantic angle (roll, pitch, yaw) to its index in
-        rotation_order, using axis_orientation to tie Cartesian axes to roll/pitch/yaw.
+        Build a mapping from roll, pitch, and yaw to their indices in ``rotation_order``.
+
+        ``axis_orientation`` ties the forward, right, and up axes to roll, pitch, and yaw.
 
         Parameters
         ----------
@@ -56,35 +61,31 @@ class EulerIndexMapper:
         dict[RotationAxis, int]
             Index in rotation_order for each RotationAxis.
         """
-
-        axis_map : dict[Axis, RotationAxis] = {
+        axis_map: dict[Axis, RotationAxis] = {
             axis_orientation.forward: RotationAxis.ROLL,
             axis_orientation.right: RotationAxis.PITCH,
-            axis_orientation.up: RotationAxis.YAW
+            axis_orientation.up: RotationAxis.YAW,
         }
         return {axis_map[rot_axis]: i for i, rot_axis in enumerate(rotation_order)}
 
-
-    def __call__(
-        self, 
-        euler_angles: np.ndarray
-        ) -> np.ndarray:
+    def __call__(self, euler_angles: FloatArray) -> FloatArray:
         """
         Reorder euler_angles from rotation_order layout to [roll, pitch, yaw].
 
         Parameters
         ----------
-        euler_angles : np.ndarray
+        euler_angles : FloatArray
             Length-3 array indexed like rotation_order.
 
         Returns
         -------
-        np.ndarray
+        FloatArray
             Canonical [roll, pitch, yaw] values (same dtype/shape semantics as input elements).
         """
-        return np.array([
-            euler_angles[self.euler_index_mapper[RotationAxis.ROLL]], 
-            euler_angles[self.euler_index_mapper[RotationAxis.PITCH]], 
-            euler_angles[self.euler_index_mapper[RotationAxis.YAW]]
+        return np.array(
+            [
+                euler_angles[self.euler_index_mapper[RotationAxis.ROLL]],
+                euler_angles[self.euler_index_mapper[RotationAxis.PITCH]],
+                euler_angles[self.euler_index_mapper[RotationAxis.YAW]],
             ]
-            )
+        )

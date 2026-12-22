@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
+from array_type import FloatArray
 from cartesian_axis import AxisOrientation
-from numpy.typing import NDArray
 
 from handedness_rotation import (
     Axis,
@@ -69,7 +69,7 @@ class TestEulerIndexMapper:
             rotation_order=IntrinsicRotationOrder.ZYX,
             axis_orientation=AxisOrientation(forward=Axis.X, right=Axis.Y, up=Axis.Z),
         )
-        reordered: NDArray[np.float64] = mapper(np.array([30.0, 20.0, 10.0]))
+        reordered: FloatArray = mapper(np.array([30.0, 20.0, 10.0]))
         np.testing.assert_array_equal(reordered, [10.0, 20.0, 30.0])
 
     def test_static_builder_matches_instance(self) -> None:
@@ -79,7 +79,9 @@ class TestEulerIndexMapper:
         Input: extrinsic zxy, X-forward Y-right Z-up.
         Output: identical dictionaries.
         """
-        axis_orientation: AxisOrientation = AxisOrientation(forward=Axis.X, right=Axis.Y, up=Axis.Z)
+        axis_orientation: AxisOrientation = AxisOrientation(
+            forward=Axis.X, right=Axis.Y, up=Axis.Z
+        )
         mapper: EulerIndexMapper = EulerIndexMapper(
             rotation_order=ExtrinsicRotationOrder.ZXY,
             axis_orientation=axis_orientation,

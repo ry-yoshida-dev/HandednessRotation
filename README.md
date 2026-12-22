@@ -2,16 +2,12 @@
 
 ## Overview
 
-`handedness_rotation` extends the 3D rotation containers of [rotation](https://github.com/ry-yoshida-dev/Rotation) with a
-`CoordinateHandedness` tag from [cartesian-axis-3d](https://github.com/ry-yoshida-dev/CartesianAxis3D). The numeric
-values follow `rotation`; the tag records the frame convention, and composition and factories require matching tags.
+`handedness_rotation` tags the 3D rotations of [rotation](https://github.com/ry-yoshida-dev/Rotation) with the `CoordinateHandedness` of [cartesian-axis-3d](https://github.com/ry-yoshida-dev/CartesianAxis3D). Any representation of `rotation` can be wrapped, single or batched. Composition and comparison require matching tags. `to_opposite_handedness` converts a rotation between conventions by reflecting one axis.
 
-| Representation | Class |
+| Class | Wraps |
 | --- | --- |
-| Rotation matrix | `RotationMatrix` |
-| Quaternion | `Quaternion` |
-| Rotation vector | `RotationVector` |
-| Euler angles | `EulerAngles` |
+| `SingleHandedRotation` | One `rotation.SingleRotation`: `RotationMatrix`, `Quaternion`, or `RotationVector` |
+| `BatchHandedRotation` | One `rotation.BatchRotation`: `RotationMatrices`, `Quaternions`, or `RotationVectors` |
 
 ## Installation
 
@@ -23,14 +19,22 @@ pip install .
 
 ```python
 import numpy as np
-from cartesian_axis import Axis, CoordinateHandedness
+from rotation import Quaternion, RotationMatrices
 
-from handedness_rotation import RotationMatrix
-
-R = RotationMatrix(
-    value=np.eye(3),
-    coordinate_handedness=CoordinateHandedness.RIGHT,
+from handedness_rotation import (
+    Axis,
+    BatchHandedRotation,
+    CoordinateHandedness,
+    SingleHandedRotation,
 )
 
-x_axis = R.extract_axis_rotation(Axis.X)
+right = CoordinateHandedness.RIGHT
+yaw = SingleHandedRotation.from_axis_angle(Quaternion, Axis.Z, np.pi / 6, right)
+poses = BatchHandedRotation.random(
+    RotationMatrices, 100, np.random.default_rng(0), right
+)
+
+# BatchHandedRotation; mixing handedness raises HandednessMismatchError
+turned = yaw @ poses
+left_handed = turned.to_opposite_handedness(flip_axis=Axis.Z)
 ```

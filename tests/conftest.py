@@ -4,19 +4,20 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
-from numpy.typing import NDArray
+from array_type import FloatArray
+from rotation import RotationMatrix
 
-from handedness_rotation import Axis, RotationMatrix
+from handedness_rotation import Axis, CoordinateHandedness, SingleHandedRotation
 
 
 @pytest.fixture
-def rotation_z_90_matrix() -> NDArray[np.float64]:
+def rotation_z_90_matrix() -> FloatArray:
     """
     Return a 90° counter-clockwise rotation about +Z.
 
     Returns
     -------
-    NDArray[np.float64]
+    FloatArray
         Rotation matrix mapping +X to +Y.
     """
     return np.array(
@@ -30,16 +31,23 @@ def rotation_z_90_matrix() -> NDArray[np.float64]:
 
 
 @pytest.fixture
-def generic_rotation_matrix() -> NDArray[np.float64]:
+def generic_rotation_matrix() -> FloatArray:
     """
     Return a rotation with a non-zero angle about every axis.
 
     Returns
     -------
-    NDArray[np.float64]
+    FloatArray
         Product Rx(0.3) @ Ry(-0.5) @ Rz(1.1).
     """
-    rotation_x: RotationMatrix = RotationMatrix.from_axis_angle(axis=Axis.X, angle=0.3)
-    rotation_y: RotationMatrix = RotationMatrix.from_axis_angle(axis=Axis.Y, angle=-0.5)
-    rotation_z: RotationMatrix = RotationMatrix.from_axis_angle(axis=Axis.Z, angle=1.1)
-    return np.asarray((rotation_x @ rotation_y @ rotation_z).value, dtype=np.float64)
+    right = CoordinateHandedness.RIGHT
+    rotation_x = SingleHandedRotation.from_axis_angle(
+        RotationMatrix, Axis.X, 0.3, right
+    )
+    rotation_y = SingleHandedRotation.from_axis_angle(
+        RotationMatrix, Axis.Y, -0.5, right
+    )
+    rotation_z = SingleHandedRotation.from_axis_angle(
+        RotationMatrix, Axis.Z, 1.1, right
+    )
+    return (rotation_x @ rotation_y @ rotation_z).rotation_matrix
