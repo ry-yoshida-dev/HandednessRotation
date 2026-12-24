@@ -294,19 +294,26 @@ class BatchHandedRotation[S: SingleRotation](HandedRotation[BatchRotation[S]]):
     def __getitem__(self, index: int | np.integer) -> SingleHandedRotation[S]: ...
 
     @overload
-    def __getitem__(self, index: slice | IntegerArray | BoolArray) -> Self: ...
+    def __getitem__(
+        self, index: slice | Sequence[int] | IntegerArray | BoolArray
+    ) -> Self: ...
 
     def __getitem__(
-        self, index: int | np.integer | slice | IntegerArray | BoolArray
+        self, index: int | np.integer | slice | Sequence[int] | IntegerArray | BoolArray
     ) -> SingleHandedRotation[S] | Self:
-        """Return one rotation for an integer, and a batch for a slice or an array."""
-        if isinstance(index, slice | np.ndarray):
-            return self._with_representation(
-                self.rotations[index], self.coordinate_handedness
-            )
+        """
+        Return one rotation for an integer, and a batch for a slice, a sequence of integers, or an array.
+
+        Raises
+        ------
+        IndexError
+            If ``index`` selects anything other than whole rotations.
+        """
+        selected = self.rotations[index]
+        if isinstance(selected, BatchRotation):
+            return self._with_representation(selected, self.coordinate_handedness)
         return SingleHandedRotation(
-            rotation=self.rotations[index],
-            coordinate_handedness=self.coordinate_handedness,
+            rotation=selected, coordinate_handedness=self.coordinate_handedness
         )
 
     def __iter__(self) -> Iterator[SingleHandedRotation[S]]:

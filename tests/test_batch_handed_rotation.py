@@ -99,6 +99,32 @@ class TestIndexing:
         assert sub_batch.coordinate_handedness is LEFT
         assert [rotation.coordinate_handedness for rotation in batch] == [LEFT] * 4
 
+    def test_sequence_of_integers_selects_a_batch(self) -> None:
+        """
+        Verify a list of integers selects a batch, as in ``rotation``.
+
+        Input: 4 random rotations indexed with [2, 0].
+        Output: a tagged batch of rotations 2 and 0.
+        """
+        batch = _random(4, LEFT)
+        selected = batch[[2, 0]]
+        assert isinstance(selected, BatchHandedRotation)
+        assert selected.coordinate_handedness is LEFT
+        np.testing.assert_array_equal(
+            selected.rotation_matrix, batch.rotation_matrix[[2, 0]]
+        )
+
+    def test_zero_dimensional_array_selects_one_rotation(self) -> None:
+        """
+        Verify an array holding one integer selects a single rotation.
+
+        Input: 4 random rotations indexed with a zero-dimensional array.
+        Output: the tagged single rotation.
+        """
+        batch = _random(4)
+        selected: object = batch[np.array(1)]
+        assert isinstance(selected, SingleHandedRotation)
+
 
 class TestComposition:
     def test_batch_with_single_on_either_side(self) -> None:
