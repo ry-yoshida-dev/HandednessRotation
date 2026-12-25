@@ -7,7 +7,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-12-17T22:21:03.178824Z"
+exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
 exclude-newer-span = "P7D"
 
 [[package]]
@@ -97,7 +97,7 @@ wheels = [
 [[package]]
 name = "cartesian-axis-3d"
 version = "0.0.1"
-source = { git = "https://github.com/ry-yoshida-dev/CartesianAxis3D.git#5a1268aaf146db5040f3e127c92b4431603f5a11" }
+source = { git = "https://github.com/ry-yoshida-dev/CartesianAxis3D.git?rev=main#5a1268aaf146db5040f3e127c92b4431603f5a11" }
 dependencies = [
     { name = "numpy" },
 ]
@@ -135,12 +135,12 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "array-type", git = "https://github.com/ry-yoshida-dev/ArrayType.git" },
-    { name = "cartesian-axis-3d", git = "https://github.com/ry-yoshida-dev/CartesianAxis3D.git" },
+    { name = "array-type", git = "https://github.com/ry-yoshida-dev/ArrayType.git?rev=main" },
+    { name = "cartesian-axis-3d", git = "https://github.com/ry-yoshida-dev/CartesianAxis3D.git?rev=main" },
     { name = "numpy", specifier = ">=2.2" },
-    { name = "rotation", git = "https://github.com/ry-yoshida-dev/Rotation.git" },
+    { name = "rotation", git = "https://github.com/ry-yoshida-dev/Rotation.git?rev=auto-refactoring" },
     { name = "scipy", specifier = ">=1.14" },
-    { name = "units", git = "https://github.com/ry-yoshida-dev/Units.git" },
+    { name = "units", git = "https://github.com/ry-yoshida-dev/Units.git?rev=main" },
 ]
 
 [package.metadata.requires-dev]
@@ -502,7 +502,7 @@ wheels = [
 [[package]]
 name = "rotation"
 version = "0.1.0"
-source = { git = "https://github.com/ry-yoshida-dev/Rotation.git#00c6116474ad082fcd1e0b69073afcbc045cbb9d" }
+source = { git = "https://github.com/ry-yoshida-dev/Rotation.git?rev=auto-refactoring#00c6116474ad082fcd1e0b69073afcbc045cbb9d" }
 dependencies = [
     { name = "array-type" },
     { name = "numpy" },
@@ -628,8 +628,8 @@ wheels = [
 [[package]]
 name = "units"
 version = "0.1.0"
-source = { git = "https://github.com/ry-yoshida-dev/Units.git#f3b9a717ab2d7c86d29135a46e4eff89130e2e7b" }
+source = { git = "https://github.com/ry-yoshida-dev/Units.git?rev=main#a0bc7aab29850175234246c9fd988ff4ee57c25f" }
 dependencies = [
+    { name = "array-type" },
     { name = "numpy" },
-    { name = "typing-extensions" },
 ]
