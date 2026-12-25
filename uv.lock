@@ -502,7 +502,7 @@ wheels = [
 [[package]]
 name = "rotation"
 version = "0.1.0"
-source = { git = "https://github.com/ry-yoshida-dev/Rotation.git?rev=auto-refactoring#00c6116474ad082fcd1e0b69073afcbc045cbb9d" }
+source = { git = "https://github.com/ry-yoshida-dev/Rotation.git?rev=auto-refactoring#14f41e916bdaffd02b4c338080a31e13a725e8e7" }
 dependencies = [
     { name = "array-type" },
     { name = "numpy" },
