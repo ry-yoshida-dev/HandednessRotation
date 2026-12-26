@@ -7,7 +7,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-12-19T12:20:18.85457Z"
+exclude-newer = "2026-12-19T12:20:19.985422Z"
 exclude-newer-span = "P7D"
 
 [options.exclude-newer-package]
@@ -127,7 +127,7 @@ wheels = [
 
 [[package]]
 name = "handedness-rotation"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "." }
 dependencies = [
     { name = "array-type" },
