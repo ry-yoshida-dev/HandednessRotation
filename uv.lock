@@ -515,15 +515,15 @@ wheels = [
 
 [[package]]
 name = "rotation"
-version = "0.3.0"
+version = "0.4.0"
 source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
 dependencies = [
     { name = "array-type" },
     { name = "numpy" },
 ]
-sdist = { url = "https://github.com/ry-yoshida-dev/Rotation/releases/download/v0.3.0/rotation-0.3.0.tar.gz", hash = "sha256:b7f61b42f99c1917eb0ec22ff02e2ff22e1d43bc661531b7d617cf3d678d9c89" }
+sdist = { url = "https://github.com/ry-yoshida-dev/Rotation/releases/download/v0.4.0/rotation-0.4.0.tar.gz", hash = "sha256:bccf0037a9814cefc973babc986b6fa5a92a00f1d8919766f7f357581ab1a333" }
 wheels = [
-    { url = "https://github.com/ry-yoshida-dev/Rotation/releases/download/v0.3.0/rotation-0.3.0-py3-none-any.whl", hash = "sha256:732d95bf165f43c8f0e96954f64b5a35e20762971331e2cbea350155bbe30878" },
+    { url = "https://github.com/ry-yoshida-dev/Rotation/releases/download/v0.4.0/rotation-0.4.0-py3-none-any.whl", hash = "sha256:4b8c46852b3d327acaa7e04d901e4b12ca224fafc1bae3dd01f00957f59fe0a2" },
 ]
 
 [[package]]
