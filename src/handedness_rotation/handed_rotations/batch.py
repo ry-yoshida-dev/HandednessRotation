@@ -8,7 +8,7 @@ import numpy as np
 import numpy.typing as npt
 from array_type import BoolArray, FloatArray, IntegerArray
 from cartesian_axis import Axis, CoordinateHandedness
-from rotation import BatchRotation, RotationMatrices, SingleRotation
+from rotation import BatchRotation, SingleRotation
 
 from ..handed_rotation import HandedRotation
 from ..handedness_mismatch_error import HandednessMismatchError
@@ -152,7 +152,12 @@ class BatchHandedRotation[S: SingleRotation](HandedRotation[BatchRotation[S]]):
 
     @property
     def angles(self) -> FloatArray:
-        """Return the rotation angle of each rotation in radians, with shape (N,)."""
+        """
+        Return the rotation angle of each rotation in radians, in [0, π], with shape (N,).
+
+        Wrapped ``rotation.RotationVectors`` return their stored lengths instead,
+        which may exceed π.
+        """
         return self.rotations.angles
 
     def mean(self, weights: npt.ArrayLike | None = None) -> SingleHandedRotation[S]:
@@ -201,12 +206,9 @@ class BatchHandedRotation[S: SingleRotation](HandedRotation[BatchRotation[S]]):
         flip_axis : Axis, default Axis.Z
             Axis reflected by the change of basis.
         """
-        corrections = RotationMatrices(
-            value=self._opposite_handedness_corrections(flip_axis)
-        )
-        return self._with_representation(
-            self.rotations @ corrections, self._opposite_handedness()
-        )
+        half_turn = self._half_turn(flip_axis)
+        reflected = (self.rotations.inverse @ half_turn).inverse @ half_turn
+        return self._with_representation(reflected, self._opposite_handedness())
 
     def angles_to[O: SingleRotation](
         self, other: SingleHandedRotation[O] | BatchHandedRotation[O]

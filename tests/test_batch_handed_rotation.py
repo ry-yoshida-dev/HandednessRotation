@@ -214,6 +214,22 @@ class TestOperations:
         for original, result in zip(batch, converted, strict=True):
             assert original.to_opposite_handedness(flip_axis).is_close(result)
 
+    def test_opposite_handedness_accepts_every_accepted_matrix(self) -> None:
+        """
+        Verify matrices at the edge of the orthogonality tolerance.
+
+        Input: two diagonals of 1 ± 5e-6, which RotationMatrices accepts.
+        Output: the same matrices tagged LEFT.
+        """
+        value = np.tile(np.diag([1.0 + 5e-6, 1.0 - 5e-6, 1.0]), (2, 1, 1))
+        batch = BatchHandedRotation(
+            rotations=RotationMatrices(value=value),
+            coordinate_handedness=CoordinateHandedness.RIGHT,
+        )
+        converted = batch.to_opposite_handedness(Axis.X)
+        assert converted.coordinate_handedness is LEFT
+        np.testing.assert_allclose(converted.rotation_matrix, value, rtol=1e-15)
+
     def test_apply_and_extract_axis(self) -> None:
         """
         Verify vectorized apply and axis extraction.
