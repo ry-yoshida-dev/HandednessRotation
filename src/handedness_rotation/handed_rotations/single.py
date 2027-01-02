@@ -6,7 +6,7 @@ from typing import Self, override
 import numpy as np
 import numpy.typing as npt
 from cartesian_axis import Axis, CoordinateHandedness
-from rotation import RotationMatrix, RotationVector, SingleRotation
+from rotation import RotationVector, SingleRotation
 from scipy.spatial.transform import Rotation
 from units import Angle, AngleUnit
 
@@ -162,7 +162,12 @@ class SingleHandedRotation[S: SingleRotation](HandedRotation[S]):
 
     @property
     def angle(self) -> float:
-        """Return the rotation angle in radians, in [0, π]."""
+        """
+        Return the rotation angle in radians, in [0, π].
+
+        A wrapped ``rotation.RotationVector`` returns its stored length instead,
+        which may exceed π.
+        """
         return self.rotation.angle
 
     def to_representation[T: SingleRotation](
@@ -194,12 +199,9 @@ class SingleHandedRotation[S: SingleRotation](HandedRotation[S]):
         flip_axis : Axis, default Axis.Z
             Axis reflected by the change of basis.
         """
-        corrections = RotationMatrix(
-            value=self._opposite_handedness_corrections(flip_axis)
-        )
-        return self._with_representation(
-            self.rotation @ corrections, self._opposite_handedness()
-        )
+        half_turn = self._half_turn(flip_axis)
+        reflected = (self.rotation.inverse @ half_turn).inverse @ half_turn
+        return self._with_representation(reflected, self._opposite_handedness())
 
     def to_euler_angles(
         self,

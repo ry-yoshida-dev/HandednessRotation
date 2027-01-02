@@ -219,6 +219,18 @@ class TestOppositeHandedness:
         assert restored.coordinate_handedness is RIGHT
         assert restored.is_close(rotation)
 
+    def test_accepts_every_matrix_that_rotation_accepts(self) -> None:
+        """
+        Verify a matrix at the edge of the orthogonality tolerance, such as one read from rounded values.
+
+        Input: a diagonal of 1 ± 5e-6, which RotationMatrix accepts.
+        Output: the same matrix tagged LEFT.
+        """
+        value = np.diag([1.0 + 5e-6, 1.0 - 5e-6, 1.0])
+        converted = _matrix(value).to_opposite_handedness(Axis.X)
+        assert converted.coordinate_handedness is LEFT
+        np.testing.assert_allclose(converted.rotation_matrix, value, rtol=1e-15)
+
 
 class TestEulerAngles:
     @pytest.mark.parametrize(

@@ -7,7 +7,7 @@ import numpy as np
 import numpy.typing as npt
 from array_type import FloatArray
 from cartesian_axis import Axis, CoordinateHandedness
-from rotation import RotationRepresentation
+from rotation import Quaternion, QuaternionFormat, RotationRepresentation
 
 from .handedness_mismatch_error import HandednessMismatchError
 
@@ -140,14 +140,15 @@ class HandedRotation[R: RotationRepresentation](ABC):
             case CoordinateHandedness.LEFT:
                 return CoordinateHandedness.RIGHT
 
-    def _opposite_handedness_corrections(self, flip_axis: Axis) -> FloatArray:
+    @staticmethod
+    def _half_turn(axis: Axis) -> Quaternion:
         """
-        Return the rotations ``P`` with ``R @ P = D @ R @ D`` for the reflection ``D``.
+        Return the rotation by π about ``axis``, which is ``-D`` for the reflection ``D`` of ``axis``.
 
-        Composing with ``P`` instead of building ``D @ R @ D`` directly keeps the
-        representation of the wrapped rotation, such as a quaternion's format.
+        Conjugating with it gives ``D @ R @ D`` from rotations alone, so the result
+        keeps the representation of the wrapped rotation, such as a quaternion's
+        format, and its accuracy.
         """
-        reflection: FloatArray = np.eye(3, dtype=np.float64)
-        reflection[flip_axis.to_index, flip_axis.to_index] = -1.0
-        matrices: FloatArray = self.rotation_matrix
-        return np.swapaxes(matrices, -1, -2) @ reflection @ matrices @ reflection
+        return Quaternion(
+            value=np.append(0.0, axis.unit_vector), format=QuaternionFormat.WXYZ
+        )
